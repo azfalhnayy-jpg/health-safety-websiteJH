@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>متجر حسابات الألعاب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --main:#6a5cff;
+  --dark:#0f1220;
+  --card:#1a1f3c;
+  --text:#ffffff;
+  --sub:#b9c0ff;
+}
+
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#0f1220,#1b1f4b);
+  color:var(--text);
+}
+
+header{
+  padding:25px;
+  text-align:center;
+  background:linear-gradient(90deg,#6a5cff,#4facfe);
+  font-size:26px;
+  font-weight:bold;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:30px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:15px;
+  padding:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.card h3{margin:10px 0 5px}
+.card p{color:var(--sub)}
+
+button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:var(--main);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+button:hover{opacity:.85}
+
+.cart{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:var(--card);
+  width:260px;
+  border-radius:15px;
+  padding:15px;
+}
+.cart h4{text-align:center;margin:0 0 10px}
+
+.cart ul{
+  list-style:none;
+  padding:0;
+  max-height:200px;
+  overflow:auto;
+}
+.cart li{
+  font-size:14px;
+  border-bottom:1px solid #333;
+  padding:5px 0;
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  font-size:13px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎮 متجر حسابات فري فاير & ببجي</header>
+
+<div class="products" id="products"></div>
+
+<div class="cart">
+  <h4>🛒 السلة</h4>
+  <ul id="cartItems"></ul>
+  <p>الإجمالي: <b><span id="total">0</span> ريال</b></p>
+</div>
+
+<footer>
+جميع الحسابات رقمية – الشراء نهائي – المتجر غير مسؤول عن أي حظر
+</footer>
+
+<script>
+const accounts=[
+ {name:"حساب فري فاير 🔥",price:60,img:"https://i.imgur.com/yU4XK6F.jpg"},
+ {name:"حساب فري فاير VIP",price:120,img:"https://i.imgur.com/Q9BqB2p.jpg"},
+ {name:"حساب ببجي أسطوري",price:150,img:"https://i.imgur.com/cK7Z9rN.jpg"},
+ {name:"حساب ببجي X‑Suit",price:220,img:"https://i.imgur.com/0U7XK2F.jpg"}
+];
+
+let cart=[],total=0;
+
+const products=document.getElementById("products");
+
+accounts.forEach(a=>{
+ products.innerHTML+=`
+ <div class="card">
+   <img src="${a.img}">
+   <h3>${a.name}</h3>
+   <p>السعر: ${a.price} ريال</p>
+   <button onclick="add('${a.name}',${a.price})">أضف للسلة</button>
+ </div>`;
+});
+
+function add(n,p){
+ cart.push({n,p});
+ total+=p;
+ render();
+}
+
+function render(){
+ const ul=document.getElementById("cartItems");
+ ul.innerHTML="";
+ cart.forEach(i=>{
+   ul.innerHTML+=`<li>${i.n} - ${i.p} ريال</li>`;
+ });
+ document.getElementById("total").innerText=total;
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>متجر حسابات الألعاب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --main:#6a5cff;
+  --dark:#0f1220;
+  --card:#1a1f3c;
+  --text:#ffffff;
+  --sub:#b9c0ff;
+}
+
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#0f1220,#1b1f4b);
+  color:var(--text);
+}
+
+header{
+  padding:25px;
+  text-align:center;
+  background:linear-gradient(90deg,#6a5cff,#4facfe);
+  font-size:26px;
+  font-weight:bold;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:30px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:15px;
+  padding:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.card h3{margin:10px 0 5px}
+.card p{color:var(--sub)}
+
+button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:var(--main);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+button:hover{opacity:.85}
+
+.cart{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:var(--card);
+  width:260px;
+  border-radius:15px;
+  padding:15px;
+}
+.cart h4{text-align:center;margin:0 0 10px}
+
+.cart ul{
+  list-style:none;
+  padding:0;
+  max-height:200px;
+  overflow:auto;
+}
+.cart li{
+  font-size:14px;
+  border-bottom:1px solid #333;
+  padding:5px 0;
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  font-size:13px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎮 متجر حسابات فري فاير & ببجي</header>
+
+<div class="products" id="products"></div>
+
+<div class="cart">
+  <h4>🛒 السلة</h4>
+  <ul id="cartItems"></ul>
+  <p>الإجمالي: <b><span id="total">0</span> ريال</b></p>
+</div>
+
+<footer>
+جميع الحسابات رقمية – الشراء نهائي – المتجر غير مسؤول عن أي حظر
+</footer>
+
+<script>
+const accounts=[
+ {name:"حساب فري فاير 🔥",price:60,img:"https://i.imgur.com/yU4XK6F.jpg"},
+ {name:"حساب فري فاير VIP",price:120,img:"https://i.imgur.com/Q9BqB2p.jpg"},
+ {name:"حساب ببجي أسطوري",price:150,img:"https://i.imgur.com/cK7Z9rN.jpg"},
+ {name:"حساب ببجي X‑Suit",price:220,img:"https://i.imgur.com/0U7XK2F.jpg"}
+];
+
+let cart=[],total=0;
+
+const products=document.getElementById("products");
+
+accounts.forEach(a=>{
+ products.innerHTML+=`
+ <div class="card">
+   <img src="${a.img}">
+   <h3>${a.name}</h3>
+   <p>السعر: ${a.price} ريال</p>
+   <button onclick="add('${a.name}',${a.price})">أضف للسلة</button>
+ </div>`;
+});
+
+function add(n,p){
+ cart.push({n,p});
+ total+=p;
+ render();
+}
+
+function render(){
+ const ul=document.getElementById("cartItems");
+ ul.innerHTML="";
+ cart.forEach(i=>{
+   ul.innerHTML+=`<li>${i.n} - ${i.p} ريال</li>`;
+ });
+ document.getElementById("total").innerText=total;
+}
+</script>
+
+</body>
+</html>
+const ADMIN_HASH = "9c0b4fdb8b0f4cbbf0d7b5b9e4bbf2e0c7e5fdc9c2a3c5f8b9e1d1e5b0d7a6a1";
+
+function openLogin(){
+  document.getElementById("loginBox").style.display="flex";
+}
+
+async function login(e){
+  e.preventDefault();
+  const pass=document.getElementById("adminPass").value;
+  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pass));
+  const hex=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("");
+
+  if(hex===ADMIN_HASH){
+    document.getElementById("loginBox").style.display="none";
+    document.querySelector(".products").style.display="none";
+    document.querySelector(".cart").style.display="none";
+    document.getElementById("adminPanel").style.display="block";
+  }else{
+    alert("❌ كلمة السر خطأ");
+  }
+}
+function addProduct(){
+ const n=pName.value;
+ const p=Number(pPrice.value);
+ const i=pImg.value;
+ if(!n||!p||!i)return alert("املئي كل الحقول");
+
+ accounts.push({name:n,price:p,img:i});
+ products.innerHTML="";
+ accounts.forEach(a=>{
+  products.innerHTML+=`
+  <div class="card">
+   <img src="${a.img}">
+   <h3>${a.name}</h3>
+   <p>السعر: ${a.price} ريال</p>
+   <button onclick="add('${a.name}',${a.price})">أضف للسلة</button>
+  </div>`;
+ });
+ alert("تمت الإضافة ✅");
+}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>متجر حسابات الألعاب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --main:#6a5cff;
+  --dark:#0f1220;
+  --card:#1a1f3c;
+  --text:#ffffff;
+  --sub:#b9c0ff;
+}
+
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#0f1220,#1b1f4b);
+  color:var(--text);
+}
+
+header{
+  padding:25px;
+  text-align:center;
+  background:linear-gradient(90deg,#6a5cff,#4facfe);
+  font-size:26px;
+  font-weight:bold;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:30px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:15px;
+  padding:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.card h3{margin:10px 0 5px}
+.card p{color:var(--sub)}
+
+button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:var(--main);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+button:hover{opacity:.85}
+
+.cart{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:var(--card);
+  width:260px;
+  border-radius:15px;
+  padding:15px;
+}
+.cart h4{text-align:center;margin:0 0 10px}
+
+.cart ul{
+  list-style:none;
+  padding:0;
+  max-height:200px;
+  overflow:auto;
+}
+.cart li{
+  font-size:14px;
+  border-bottom:1px solid #333;
+  padding:5px 0;
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  font-size:13px;
+  color:#aaa;
+}
+
+/* لوحة التحكم */
+#loginBox, #adminPanel{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.85);
+  align-items:center;justify-content:center;
+  flex-direction:column;
+}
+
+#loginBox form, #adminPanel div{
+  background:#1a1f3c;
+  padding:25px;
+  border-radius:15px;
+  width:320px;
+  text-align:center;
+}
+
+#adminPanel input{
+  width:90%;padding:10px;margin:5px 0;border-radius:8px;border:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎮 متجر حسابات فري فاير & ببجي</header>
+
+<div class="products" id="products"></div>
+
+<div class="cart">
+  <h4>🛒 السلة</h4>
+  <ul id="cartItems"></ul>
+  <p>الإجمالي: <b><span id="total">0</span> ريال</b></p>
+</div>
+
+<footer>
+جميع الحسابات رقمية – الشراء نهائي – المتجر غير مسؤول عن أي حظر
+</footer>
+
+<!-- زر سري للوصول للوحة التحكم -->
+<div onclick="openLogin()" style="position:fixed;bottom:10px;left:10px;width:20px;height:20px;opacity:0;cursor:pointer;"></div>
+
+<!-- تسجيل الدخول للوحة التحكم -->
+<div id="loginBox">
+<form onsubmit="login(event)">
+<h3>🔐 دخول الإدارة</h3>
+<input id="adminPass" type="password" placeholder="كلمة السر">
+<button>دخول</button>
+</form>
+</div>
+
+<!-- لوحة التحكم -->
+<div id="adminPanel">
+<h2>⚙ لوحة التحكم</h2>
+<input id="pName" placeholder="اسم الحساب">
+<input id="pPrice" placeholder="السعر">
+<input id="pImg" placeholder="رابط الصورة">
+<button onclick="addProduct()">➕ إضافة حساب</button>
+</div>
+
+<!-- PayPal SDK -->
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=USD"></script>
+
+<script>
+// بيانات الحسابات المبدئية
+let accounts=[
+ {name:"حساب فري فاير 🔥",price:60,img:"https://i.imgur.com/yU4XK6F.jpg"},
+ {name:"حساب فري فاير VIP",price:120,img:"https://i.imgur.com/Q9BqB2p.jpg"},
+ {name:"حساب ببجي أسطوري",price:150,img:"https://i.imgur.com/cK7Z9rN.jpg"},
+ {name:"حساب ببجي X‑Suit",price:220,img:"https://i.imgur.com/0U7XK2F.jpg"}
+];
+
+let cart=[],total=0;
+const products=document.getElementById("products");
+
+// عرض المنتجات
+function renderProducts(){
+  products.innerHTML="";
+  accounts.forEach(a=>{
+   products.innerHTML+=`
+   <div class="card">
+     <img src="${a.img}">
+     <h3>${a.name}</h3>
+     <p>السعر: ${a.price} ريال</p>
+     <button onclick="add('${a.name}',${a.price})">أضف للسلة</button>
+   </div>`;
+  });
+}
+renderProducts();
+
+// إضافة للسلة
+function add(n,p){
+ cart.push({n,p});
+ total+=p;
+ renderCart();
+}
+
+// عرض السلة
+function renderCart(){
+ const ul=document.getElementById("cartItems");
+ ul.innerHTML="";
+ cart.forEach(i=>{
+   ul.innerHTML+=`<li>${i.n} - ${i.p} ريال</li>`;
+ });
+ document.getElementById("total").innerText=total;
+}
+
+// فتح لوحة تسجيل الدخول
+function openLogin(){
+  document.getElementById("loginBox").style.display="flex";
+}
+
+// حماية لوحة التحكم بكلمة سر مشفرة
+const ADMIN_HASH="9c0b4fdb8b0f4cbbf0d7b5b9e4bbf2e0c7e5fdc9c2a3c5f8b9e1d1e5b0d7a6a1"; // استبدلي بالهاش حقك
+
+async function login(e){
+  e.preventDefault();
+  const pass=document.getElementById("adminPass").value;
+  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pass));
+  const hex=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(hex===ADMIN_HASH){
+    document.getElementById("loginBox").style.display="none";
+    document.querySelector(".products").style.display="none";
+    document.querySelector(".cart").style.display="none";
+    document.getElementById("adminPanel").style.display="flex";
+  }else{ alert("❌ كلمة السر خطأ"); }
+}
+
+// إضافة منتج جديد من لوحة التحكم
+function addProduct(){
+ const n=document.getElementById("pName").value;
+ const p=Number(document.getElementById("pPrice").value);
+ const i=document.getElementById("pImg").value;
+ if(!n||!p||!i) return alert("املئي كل الحقول");
+ accounts.push({name:n,price:p,img:i});
+ renderProducts();
+ alert("✅ تمت إضافة الحساب");
+}
+
+// PayPal زر الدفع
+paypal.Buttons({
+  createOrder:function(data,actions){
+    if(total===0){alert("السلة فاضية");return;}
+    return actions.order.create({purchase_units:[{amount:{value:(total/3.75).toFixed(2)}}]});
+  },
+  onApprove:function(data,actions){
+    return actions.order.capture().then(function(details){
+      alert("تم الدفع بنجاح 🎉 شكراً "+details.payer.name.given_name);
+      // فتح واتساب تلقائي مع تفاصيل الطلب
+      let msg="مرحبا! طلبت الحسابات التالية:%0A";
+      cart.forEach(c=>msg+=`- ${c.n} (${c.p} ريال)%0A`);
+      window.open("https://wa.me/YOUR_NUMBER?text="+msg,"_blank");
+      cart=[];total=0;renderCart();
+    });
+  }
+}).render('#cartItems'); // سيتم عرض الزر أسفل السلة
+</script>
+
+</body>
+</html>
